@@ -6,7 +6,7 @@ networks:
 
 services:
   soreal:
-    image: docker.io/quackerd/soreal:latest
+    image: ghcr.io/quackerd/soreal:latest
     ports:
       - 80:80/tcp # port 80 must be identity mapped for ACME challenges
       - 443:443/tcp # xray port; any port except 80 and 12345, 12346
@@ -31,14 +31,14 @@ services:
       - ./data:/opt/soreal/data:Z # contains logs, certs, etc.
 
   decoy:
-    image: docker.io/quackerd/linux-docs:latest # full linux docs build with tarballs @ port 3000
+    image: ghcr.io/quackerd/linux-docs:latest # full linux docs build with tarballs @ port 3000
                                                 # see https://git.quacker.org/d/linux-docs
     restart: unless-stopped
     networks:
       - brd-soreal
 
   filter:
-    image: docker.io/quackerd/singbox-filter:latest # singbox filter backend, mixed ingree @ port 1080
+    image: ghcr.io/quackerd/singbox-filter:latest # singbox filter backend, mixed ingree @ port 1080
                                                     # see https://git.quacker.org/d/singbox-filter
     environment:
       BLOCK_CN: "true"
